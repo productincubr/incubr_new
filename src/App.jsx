@@ -14,10 +14,10 @@ const NAV_LINKS = [
   { id: "founder", label: "Founder" },
 ];
 const COMPARISON = [
-  ["Leadership", "Managed from afar", "On the ground, every week"],
-  ["Scope", "Full range, launched nationwide", "One market, fewer products"],
-  ["Pace", "Plan for a year, then launch", "Execute, learn and adjust in short sprints"],
-  ["Success", "A launch event", "Product-market fit, proven in real sales"],
+  ["Leadership", "Managed from afar", "On the ground, every week", "users"],
+  ["Scope", "Full range, launched nationwide", "One market, fewer products", "layers"],
+  ["Pace", "Plan for a year, then launch", "Execute, learn and adjust in short sprints", "bolt"],
+  ["Success", "A launch event", "Product-market fit, proven in real sales", "target"],
 ];
 const APPROACH_STEPS = [
   ["1", "Pick one market", "One city, one channel, one customer we can win."],
@@ -37,9 +37,21 @@ const PHASE_ICONS = {
   gear: <svg {...iconProps}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>,
   rocket: <svg {...iconProps}><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></svg>,
 };
+const COMPARE_ICONS = {
+  users: <svg {...iconProps}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+  layers: <svg {...iconProps}><path d="m12 2 10 5-10 5L2 7z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>,
+  bolt: <svg {...iconProps}><path d="M13 2 3 14h9l-1 8 10-12h-9z" /></svg>,
+  target: <svg {...iconProps}><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg>,
+};
 const ease = [0.22, 1, 0.36, 1];
 const fadeUp = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } };
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
+// Comparison table: rows drop in one after another, the Incubr cell slides in and its check pops.
+const compareTable = { hidden: {}, show: { transition: { staggerChildren: 0.16 } } };
+const compareRow = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease, delayChildren: 0.2, staggerChildren: 0.12 } } };
+const compareCell = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.5, ease } } };
+const compareOurs = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.55, ease } } };
+const compareCheck = { hidden: { scale: 0, rotate: -90 }, show: { scale: 1, rotate: 0, transition: { delay: 0.25, type: "spring", stiffness: 420, damping: 15 } } };
 
 function navigateTo(path) {
   window.history.pushState({}, "", path);
@@ -109,7 +121,7 @@ function Playbook() {
 }
 
 function Approach() {
-  return <section id="approach" className="section content-section approach-new"><div className="container"><div className="approach-hero"><Reveal className="section-head approach-hero__text" variants={stagger}><motion.span className="eyebrow approach-pill" variants={fadeUp}>Our <b>unconventional</b> approach</motion.span><motion.h2 variants={fadeUp}>Market entry is a<br /><span className="approach-hl">contact sport<svg className="approach-hl__swash" viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18 C 140 4, 330 2, 518 12" /></svg></span>. We<br />play it on the ground.</motion.h2><motion.p className="section-lead" variants={fadeUp}>No year-long plans written from afar. We win one market with a focused range, learn every week, and scale only once product-market fit is proven in real sales.</motion.p></Reveal><TerrainVisual /></div><Reveal className="approach-steps" variants={stagger}>{APPROACH_STEPS.map(([number, title, text]) => <motion.article className="approach-step" key={number} variants={fadeUp} whileHover={{ y: -8 }}><span className="approach-step__number">{number}</span><h3>{title}</h3><p>{text}</p></motion.article>)}</Reveal><Reveal className="compare" variants={stagger}><motion.div className="compare__row compare__head" variants={fadeUp}><div /><div>Typical market entry</div><div>The Incubr way</div></motion.div>{COMPARISON.map(([label, usual, ours]) => <motion.div key={label} className="compare__row" variants={fadeUp}><div className="compare__label">{label}</div><div className="compare__usual"><small>Typical market entry</small>{usual}</div><div className="compare__ours"><span className="check">&#10003;</span>{ours}</div></motion.div>)}</Reveal></div></section>;
+  return <section id="approach" className="section content-section approach-new"><div className="container"><div className="approach-hero"><Reveal className="section-head approach-hero__text" variants={stagger}><motion.span className="eyebrow approach-pill" variants={fadeUp}>Our <b>unconventional</b> approach</motion.span><motion.h2 variants={fadeUp}>Market entry is a<br /><span className="approach-hl">contact sport<svg className="approach-hl__swash" viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 18 C 140 4, 330 2, 518 12" /></svg></span>. We<br />play it on the ground.</motion.h2><motion.p className="section-lead" variants={fadeUp}>No year-long plans written from afar. We win one market with a focused range, learn every week, and scale only once product-market fit is proven in real sales.</motion.p></Reveal><TerrainVisual /></div><Reveal className="approach-steps" variants={stagger}>{APPROACH_STEPS.map(([number, title, text]) => <motion.article className="approach-step" key={number} variants={fadeUp} whileHover={{ y: -8 }}><span className="approach-step__number">{number}</span><h3>{title}</h3><p>{text}</p></motion.article>)}</Reveal><Reveal className="section-head compare__intro" variants={stagger}><motion.span className="eyebrow" variants={fadeUp}>Comparison</motion.span><motion.h2 variants={fadeUp}>How we&rsquo;re different</motion.h2><motion.p className="section-lead" variants={fadeUp}>A focused, hands-on model to build fewer, stronger brands with real market traction.</motion.p></Reveal><Reveal className="compare" variants={compareTable}><motion.div className="compare__row compare__head" variants={compareRow}><div><span className="compare__dim">Dimension</span></div><div>Typical market entry</div><div><img className="compare__logo" src="/logo.png" alt="Incubr" /><span className="compare__way">The Incubr way</span><span className="compare__approach">Approach</span></div></motion.div>{COMPARISON.map(([label, usual, ours, icon]) => <motion.div key={label} className="compare__row" variants={compareRow}><motion.div className="compare__label" variants={compareCell}><span className="compare__icon">{COMPARE_ICONS[icon]}</span>{label}</motion.div><motion.div className="compare__usual" variants={compareCell}>{usual}</motion.div><motion.div className="compare__ours" variants={compareOurs}><motion.span className="check" variants={compareCheck}>&#10003;</motion.span><span>{ours}</span></motion.div></motion.div>)}</Reveal></div></section>;
 }
 
 function Founder() {
