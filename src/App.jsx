@@ -191,7 +191,7 @@ function Footer() {
         </div>
         <nav className="site-footer__col" aria-label="Explore"><h3>Explore</h3>{[...NAV_LINKS, { id: "playbook", label: "Playbook" }].map((link) => <a key={link.id} href={`/#${link.id}`}>{link.label}</a>)}<BlogLink /></nav>
         <div className="site-footer__col"><h3>Services</h3><a href="/#services">India market entry</a><a href="/#services">Sprint incubation</a><a href="/#playbook">Market entry playbook</a></div>
-        <div className="site-footer__col"><h3>Get in touch</h3><a href="mailto:products@incubr.com">products@incubr.com</a><a href="/book-a-call" onClick={(event) => { event.preventDefault(); navigateTo("/book-a-call"); }}>Book a call</a><span>India · UAE</span></div>
+        <div className="site-footer__col"><h3>Get in touch</h3><a href="mailto:Gb@incubr.com">Gb@incubr.com</a><a href="/book-a-call" onClick={(event) => { event.preventDefault(); navigateTo("/book-a-call"); }}>Book a call</a><span>India · UAE</span></div>
         <a className="site-footer__build" href="/build" onClick={(event) => { event.preventDefault(); navigateTo("/build"); }}>
           <span className="site-footer__build-title"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z" /><path d="m3.5 7.5 8.5 5 8.5-5M12 12.5V22" /></svg>Incubr Build <span aria-hidden="true">↗</span></span>
           <span>Design · Develop · Grow</span>
