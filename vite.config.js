@@ -7,7 +7,7 @@ import { POSTS } from "./src/blogPosts.js";
 // The live site is served as static files, which only answer for files that exist.
 // Without this, refreshing /book-a-call or a blog link returns "Not Found".
 // Writing the app's index.html into a folder per route lets any static host serve it.
-const ROUTES = ["book-a-call", "blog", ...POSTS.map((post) => `blog/${post.slug}`)];
+const ROUTES = ["book-a-call", "build", "blog", ...POSTS.map((post) => `blog/${post.slug}`)];
 
 function staticRoutes() {
   let outDir = "dist";
